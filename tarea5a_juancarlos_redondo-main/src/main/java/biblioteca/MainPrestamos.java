@@ -70,46 +70,65 @@ public class MainPrestamos {
             }
 
             case 3 -> {
+                
+                //PARA HACER UN PRESTAMO POR CONSOLA CON ESTUDIANTES Y LIBROS CREADOS:
+
                 Prestamo prestamo;
                 JOptionPane.showMessageDialog(null, "Vas a hacer un prestamo");
                 String dniEstusiante = JOptionPane.showInputDialog("Introduce tu dni");
                 String nombreLibro = JOptionPane.showInputDialog("¿Que libro quieres llevarte?");
                 Estudiante estPrestamo = new Estudiante();
                 Libro libroPrestamo = new Libro();
-
+                try{
                 for (int i = 0, j = 0; i < estudiantes.cantidad() && j < catalogo.cantidad(); i++, j++) {
                     Estudiante estudianteRef = estudiantes.obtener(i);
                     Libro libroRef = catalogo.obtener(j);
 
                     if (dniEstusiante.equalsIgnoreCase(estudianteRef.getDNI())) {
                         estPrestamo = estudianteRef;
-                    }
-                    if (nombreLibro.equalsIgnoreCase(libroRef.getTitulo())) {
+                    } 
+                    
+                    
+                    if (nombreLibro.equalsIgnoreCase(libroRef.getTitulo()) && libroRef.isDisponible()) {
                         libroPrestamo = libroRef;
-                    }
+                    } 
                 }
-                prestamo = new Prestamo(estPrestamo, libroPrestamo);
+               
+                prestamo = new Prestamo(estPrestamo, libroPrestamo, 1);
                 String confirmacionPrestamo = """
                          Estos son los datos de tu prestamo :
                         - %s
                          """.formatted(prestamo);
                 JOptionPane.showMessageDialog(null, confirmacionPrestamo);
+                
+            } catch (IllegalArgumentException iae){
+                    JOptionPane.showMessageDialog(null, "El prestamo no ha podido realizarse");
+                }
 
-                // if(dniEstusiante.equalsIgnoreCase(est1.getDNI())){
-                // String nombreLibro = JOptionPane.showInputDialog("¿Que libro quieres
-                // llevarte?");
 
-                // if(nombreLibro.equalsIgnoreCase(libro1.getTitulo())){
-                // prestamo = new Prestamo(est1, libro1);
+            //PRESTAMOS HECHOS MANUALMENTE
+            
+            Prestamo p2= new Prestamo(est1, libro2, 2);
+            Prestamo p3= new Prestamo(est3, libro1, 3);
+            Prestamo p4= new Prestamo(est6, libro3, 4);
+            Prestamo p5= new Prestamo(est5, libro4, 5);
+            Prestamo p6= new Prestamo(est2, libro5, 6);
 
-                // String confirmacionPrestamo = """
-                // Estos son los datos de tu prestamo :
-                // - %s
-                // """.formatted(prestamo);
-                // JOptionPane.showMessageDialog(null, confirmacionPrestamo);
+            ListaPrestamos listaPrestamos = new ListaPrestamos();
 
-                // }
-                // }
+            listaPrestamos.guardar(p2);
+            listaPrestamos.guardar(p3);
+            listaPrestamos.guardar(p4);
+            listaPrestamos.guardar(p5);
+            listaPrestamos.guardar(p6);
+
+
+            listaPrestamos.busquedaPorAlumno(est6);
+            listaPrestamos.busquedaBinaria(3);
+            listaPrestamos.eliminar(4);
+            
+
+                
 
             }
 

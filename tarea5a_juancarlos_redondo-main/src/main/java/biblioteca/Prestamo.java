@@ -8,20 +8,22 @@ public class Prestamo {
     private Libro libro;
     private LocalDate fechaPrestamo;
     private LocalDate fechaDevolucion;
+    private final long ID;
 
 
-    public Prestamo(Estudiante estudiante, Libro libro){
+    public Prestamo(Estudiante estudiante, Libro libro, long id){
         this.estudiante=estudiante;
         this.libro=libro;
         fechaPrestamo = LocalDate.now();
         fechaDevolucion=fechaPrestamo.plusDays(15);
+        this.ID = id;
     }
 
 
     @Override
     public String toString() {
         return "Prestamo [estudiante=" + estudiante + ", libro=" + libro + ", fechaPrestamo=" + fechaPrestamo
-                + ", fechaDevolucion=" + fechaDevolucion + "]";
+                + ", fechaDevolucion=" + fechaDevolucion + "ID = " + ID + "]";
     }
 
 
@@ -60,9 +62,20 @@ public class Prestamo {
     }
 
 
-    public void setFechaDevolucion(LocalDate fechaDevolucion) {
-        this.fechaDevolucion = fechaDevolucion;
+    public long getID() {
+        return ID;
     }
+
+    public void cambiarEstudiante(Estudiante estudianteNuevo){
+        this.estudiante = estudianteNuevo;
+    }
+
+
+    public Prestamo(long iD) {
+        ID = iD;
+    }
+    
+
 }
 
 
